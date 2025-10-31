@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.pyc
+
+# CSV data files (generated)
+sample-data/*.csv
+sample-data/*.parquet
+sample-data/datalake/
+sample-data/external/
+
+
+# All generated data
+*.csv
+*.parquet
+
+# Docker
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

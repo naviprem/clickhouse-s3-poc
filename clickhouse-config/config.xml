@@ -1,0 +1,54 @@
+<clickhouse>
+    <!-- S3 Storage Configuration -->
+    <storage_configuration>
+        <disks>
+            <!-- S3 disk backed by MinIO -->
+            <s3_disk>
+                <type>s3</type>
+                <endpoint>http://minio:9000/clickhouse-data/</endpoint>
+                <access_key_id>minioadmin</access_key_id>
+                <secret_access_key>minioadmin123</secret_access_key>
+                <use_environment_credentials>false</use_environment_credentials>
+                <metadata_path>/var/lib/clickhouse/disks/s3_disk/</metadata_path>
+                <skip_access_check>true</skip_access_check>
+            </s3_disk>
+        </disks>
+
+        <policies>
+            <!-- Storage policy using S3 as primary storage -->
+            <s3_main>
+                <volumes>
+                    <main>
+                        <disk>s3_disk</disk>
+                    </main>
+                </volumes>
+            </s3_main>
+
+            <!-- Hybrid policy with local cache and S3 storage -->
+            <s3_cached>
+                <volumes>
+                    <hot>
+                        <disk>default</disk>
+                        <max_data_part_size_bytes>1073741824</max_data_part_size_bytes> <!-- 1GB -->
+                    </hot>
+                    <cold>
+                        <disk>s3_disk</disk>
+                    </cold>
+                </volumes>
+                <move_factor>0.2</move_factor>
+            </s3_cached>
+        </policies>
+    </storage_configuration>
+
+    <!-- Logging -->
+    <logger>
+        <level>information</level>
+        <console>true</console>
+    </logger>
+
+    <!-- Network settings -->
+    <listen_host>0.0.0.0</listen_host>
+
+    <!-- Max connections -->
+    <max_connections>4096</max_connections>
+</clickhouse>
